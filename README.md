@@ -24,22 +24,13 @@ franzoesisch-8/
 └── schulaufgabe/                        # Kompetenz- & Schulaufgaben-Module (S1–S4)
 ```
 
-## In 3 Minuten auf GitHub Pages veröffentlichen
+## Live-Links (GitHub Pages)
 
-1. Auf GitHub ein neues Repository anlegen (z. B. `franzoesisch-8`, **Public** für kostenloses GitHub Pages).
-2. Diesen Ordner in das Repository pushen:
-   ```bash
-   git remote add origin https://github.com/<DEIN-NUTZERNAME>/franzoesisch-8.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Im GitHub-Repository unter **Settings → Pages** auswählen:
-   - **Source:** `Deploy from a branch`
-   - **Branch:** `main` · Ordner `/ (root)` → **Save**
-4. Nach ca. 1–2 Minuten sind die Seiten erreichbar, z. B.:
-   - Übersicht: `https://<DEIN-NUTZERNAME>.github.io/franzoesisch-8/`
-   - Modul B2: `https://<DEIN-NUTZERNAME>.github.io/franzoesisch-8/basis/b02-passe-compose-imparfait.html`
-   - Modul K3: `https://<DEIN-NUTZERNAME>.github.io/franzoesisch-8/klasse8/k03-plus-que-parfait.html`
+- **Übersicht:** https://zellerfred-ui.github.io/franzoesisch-8/
+- **Modul B2 (*Passé composé* vs. *Imparfait*):** https://zellerfred-ui.github.io/franzoesisch-8/basis/b02-passe-compose-imparfait.html
+- **Modul K3 (*Plus-que-parfait* & Zeiten-Mix):** https://zellerfred-ui.github.io/franzoesisch-8/klasse8/k03-plus-que-parfait.html
+
+*(Falls GitHub Pages noch nicht aktiviert ist: im Repository unter **Settings → Pages** bei Source `Deploy from a branch`, Branch `main`, Ordner `/ (root)` wählen und speichern.)*
 
 ## Neues Modul anlegen
 
