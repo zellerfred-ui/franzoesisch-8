@@ -63,23 +63,59 @@
     );
   }
 
+  let speechSession = 0;
+
   function speakFrench(text, rate, onEnd) {
     if (!("speechSynthesis" in window)) {
       if (onEnd) onEnd();
       return false;
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "fr-FR";
-    utter.rate = rate || 0.92;
-    const voice = getFrenchVoice();
-    if (voice) utter.voice = voice;
-    if (onEnd) {
-      utter.onend = onEnd;
-      utter.onerror = onEnd;
+    const clean = (text || "").replace(/\s+/g, " ").trim();
+    if (!clean) {
+      if (onEnd) onEnd();
+      return false;
     }
-    window.speechSynthesis.speak(utter);
+
+    speechSession += 1;
+    const mySession = speechSession;
+    window.speechSynthesis.cancel();
+
+    const chunks = clean.match(/[^.!?]+[.!?…]+|[^.!?]+$/g) || [clean];
+    const voice = getFrenchVoice();
+    let idx = 0;
+
+    function speakNext() {
+      if (mySession !== speechSession) return;
+      if (idx >= chunks.length) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const part = chunks[idx].trim();
+      idx += 1;
+      if (!part) {
+        speakNext();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(part);
+      utter.lang = "fr-FR";
+      utter.rate = rate || 0.92;
+      if (voice) utter.voice = voice;
+      utter.onend = speakNext;
+      utter.onerror = () => {
+        if (mySession === speechSession && onEnd) onEnd();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakNext();
     return true;
+  }
+
+  function stopFrenchSpeech() {
+    speechSession += 1;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -229,7 +265,14 @@
       function getTtsText() {
         if (panel.dataset.ttsText) return panel.dataset.ttsText;
         const transcript = panel.querySelector(".transcript-text");
-        return transcript ? transcript.innerText.replace(/\s+/g, " ").trim() : "";
+        if (!transcript) return "";
+        const clone = transcript.cloneNode(true);
+        clone.querySelectorAll("strong").forEach((el) => {
+          if (/:\s*$/.test(el.textContent || "")) {
+            el.remove();
+          }
+        });
+        return (clone.textContent || "").replace(/\s+/g, " ").trim();
       }
 
       function enableTtsFallback() {
@@ -291,9 +334,7 @@
 
       if (ttsStopBtn) {
         ttsStopBtn.addEventListener("click", () => {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-          }
+          stopFrenchSpeech();
           if (ttsPlayBtn) ttsPlayBtn.textContent = "Hörtext abspielen";
         });
       }
