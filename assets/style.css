@@ -1,47 +1,46 @@
 /* ==========================================================================
-   Französisch 8. Klasse Bayern (F2) – Designsystem
-   Ruhige, ablenkungsfreie Lernoberfläche (DSGVO-frei, System-Schriften)
+   Christian-von-Bomhard-Schule – Designsystem (Styleguide 12/2026)
+   Französisch 8. Klasse Gymnasium Bayern (F2 · LehrplanPLUS)
+   100 % lokale Systemschriften (Georgia Kursiv + Arial), DSGVO-frei
    ========================================================================== */
 
 :root {
-  /* Farbpalette: Warmes Papier & Füllfederhalter-Tinte */
-  --bg-page: #f7f4ee;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f0ece3;
-  --bg-tint: #eef2f7;
+  /* Exakte Hausfarben der Christian-von-Bomhard-Schule */
+  --petrol: #1d8d9e;          /* Bomhard-Petrol (Primärfarbe) */
+  --petrol-dark: #167280;     /* Hover-Abstufung Petrol */
+  --tuerkis: #009fbc;         /* Profil-Türkis (Banner & Profilakzent) */
+  --terrakotta: #e3793f;      /* Schule-Terrakotta (Sekundärfarbe) */
+  --terrakotta-hell: #e88d58; /* Terrakotta Hell (Abstufung / Hover) */
+  --kupfer: #be8a6b;          /* Warmes Kupfer (Links, aktive Menüs, Kontakt) */
+  --kupfer-dark: #9c6b4e;     /* Hover-Abstufung Kupfer */
+  --creme: #fef4ea;           /* Zartes Creme (Infoboxen, Übergangsleiste, Zebra) */
 
-  --ink-primary: #1a2639;
-  --ink-secondary: #4e5b6e;
-  --ink-muted: #6f7a8a;
+  /* Neutralfarben */
+  --ink-heading: #212121;     /* Überschriften-Schwarz & fette Hervorhebung */
+  --ink-body: #454445;        /* Fließtext-Anthrazit */
+  --ink-muted: #4d4d4d;       /* Logo-Grau, Fußzeilen, Quellen */
+  --line-gray: #e5e5e5;       /* Trennlinien-Grau */
+  --line-strong: #cccccc;     /* Eingabefelder & dezente Rahmen */
+  --white: #ffffff;           /* Reines Weiß (60–70 % Weißraum) */
 
-  --accent-navy: #1f3c68;
-  --accent-navy-hover: #162c4d;
-  --accent-terracotta: #b8422c;
-  --accent-terracotta-soft: #fdf1ee;
-
+  /* Semantische Feedback-Farben für interaktive Übungen */
   --ok: #246a4d;
-  --ok-soft: #ebf6f0;
-  --warn: #9a6312;
-  --warn-soft: #fdf6e7;
-  --err: #a8332a;
-  --err-soft: #fceeec;
+  --ok-soft: #eef7f2;
+  --warn: #b5611a;
+  --warn-soft: #fef4ea;
+  --err: #b83227;
+  --err-soft: #fdf0ee;
 
-  --border: #e3ddd1;
-  --border-strong: #cfc7b8;
-
-  /* Typografie (100 % lokal, keine externen Font-CDNs) */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Typografie laut Styleguide */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Abstände & Radien */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-sm: 0 1px 2px rgba(26, 38, 57, 0.05), 0 4px 12px rgba(26, 38, 57, 0.04);
-  --shadow-md: 0 4px 16px rgba(26, 38, 57, 0.08);
-  --max-width: 880px;
-  --max-width-wide: 1060px;
+  /* Formensprache: Klar rechteckig mit geraden Ecken (0 px Radius) */
+  --radius: 0px;
+  --shadow-tile: 0 2px 10px rgba(33, 33, 33, 0.07);
+  --max-width: 900px;
+  --max-width-wide: 1080px;
 }
 
 *,
@@ -59,35 +58,56 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-primary);
-  background-color: var(--bg-page);
+  line-height: 1.5;
+  color: var(--ink-body);
+  background-color: var(--white);
 }
 
+/* Hervorhebung im Text: Arial Fett in #212121, keine Unterstreichungen */
+strong,
+b {
+  color: var(--ink-heading);
+  font-weight: 700;
+}
+
+/* Links in Warmem Kupfer (#BE8A6B) */
 a {
-  color: var(--accent-navy);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--kupfer);
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 a:hover {
-  color: var(--accent-terracotta);
+  color: var(--kupfer-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 button,
 input,
 textarea {
-  font-family: inherit;
+  font-family: var(--font-sans);
   font-size: inherit;
 }
 
+/* Aufzählungszeichen in Terrakotta / Petrol */
+ul li::marker {
+  color: var(--terrakotta);
+}
+
+ol li::marker {
+  color: var(--petrol);
+  font-weight: 700;
+}
+
 /* ==========================================================================
-   Kopfzeile & Navigation
+   Kopfzeile & Navigation (Kopf-Navigation in Arial VERSALIEN, #454445)
    ========================================================================== */
 
 .site-nav {
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--white);
+  border-top: 4px solid var(--petrol);
+  border-bottom: 1px solid var(--line-gray);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -96,7 +116,7 @@ textarea {
 .site-nav__inner {
   max-width: var(--max-width-wide);
   margin: 0 auto;
-  padding: 0.75rem 1.25rem;
+  padding: 0.7rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -107,46 +127,85 @@ textarea {
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.75rem;
   text-decoration: none;
-  color: var(--ink-primary);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+}
+
+.site-brand:hover {
+  text-decoration: none;
+  color: var(--petrol);
+}
+
+.site-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .site-brand__mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--accent-navy);
-  color: #ffffff;
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.site-brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.site-brand__wordmark strong {
+  color: var(--ink-muted);
   font-weight: 700;
+}
+
+.site-brand__sub {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line-gray);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--petrol);
 }
 
 .site-nav__links {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  font-size: 0.92rem;
+  gap: 1.35rem;
+  flex-wrap: wrap;
 }
 
 .site-nav__links a {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-body);
   text-decoration: none;
-  color: var(--ink-secondary);
-  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
 }
 
-.site-nav__links a:hover {
-  color: var(--accent-navy);
+.site-nav__links a:hover,
+.site-nav__links a.is-active {
+  color: var(--kupfer);
+  border-bottom-color: var(--kupfer);
+  text-decoration: none;
 }
 
 /* ==========================================================================
-   Hauptcontainer & Typografie
+   Hauptcontainer & Typografie (Georgia Kursiv + Arial)
    ========================================================================== */
 
 .container {
@@ -160,238 +219,321 @@ textarea {
 }
 
 h1,
-h2,
-h3 {
+h2 {
   font-family: var(--font-serif);
-  color: var(--ink-primary);
-  letter-spacing: -0.015em;
+  font-style: italic;
+  font-weight: 400;
   line-height: 1.25;
   margin-top: 0;
 }
 
 h1 {
-  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-  margin-bottom: 0.6rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  color: var(--ink-heading);
+  margin-bottom: 0.65rem;
 }
 
 h2 {
-  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  color: var(--petrol);
   margin-bottom: 0.85rem;
 }
 
 h3 {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 700;
+  color: var(--ink-heading);
+  line-height: 1.35;
+  margin-top: 0;
   margin-bottom: 0.5rem;
 }
 
 .kicker {
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-terracotta);
-  margin-bottom: 0.4rem;
+  letter-spacing: 0.1em;
+  color: var(--terrakotta);
+  margin: 0 0 0.45rem;
 }
 
 .lead {
-  font-size: 1.06rem;
-  color: var(--ink-secondary);
+  font-size: 1.04rem;
+  color: var(--ink-body);
   margin-top: 0;
-  max-width: 66ch;
+  max-width: 68ch;
 }
 
 /* ==========================================================================
-   Modul-Header & Abschnitts-Sprungleiste
+   Startseite: Profil-Türkis-Banner mit charakteristischem Dreieck
+   ========================================================================== */
+
+.hero-home {
+  position: relative;
+  background: var(--tuerkis);
+  color: var(--white);
+  padding: 2rem 2.25rem 2.15rem;
+  margin-bottom: 2.25rem;
+}
+
+/* Typischer Bomhard-Akzent: kleines nach unten gerichtetes Dreieck */
+.hero-home::after {
+  content: "";
+  position: absolute;
+  left: 2.5rem;
+  bottom: -14px;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 14px solid var(--tuerkis);
+}
+
+.hero-home .kicker {
+  color: var(--creme);
+}
+
+.hero-home h1 {
+  color: var(--white);
+  margin-bottom: 0.65rem;
+}
+
+.hero-home .lead {
+  color: var(--white);
+  margin-bottom: 0;
+  opacity: 0.96;
+}
+
+/* ==========================================================================
+   Unterseiten: Modul-Header & cremefarbene Übergangsleiste (#FEF4EA)
    ========================================================================== */
 
 .module-header {
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2rem;
+  padding-bottom: 0;
+  margin-bottom: 2.25rem;
+}
+
+.module-header__top {
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--petrol);
 }
 
 .module-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin-top: 1rem;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.9rem;
   font-size: 0.9rem;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
 }
 
 .module-meta span strong {
-  color: var(--ink-primary);
+  color: var(--ink-heading);
 }
 
+/* Lernziel-Box im Stil der Bomhard-Infoboxen: Creme + linker Petrol-Balken */
 .goals-box {
   margin-top: 1.35rem;
-  padding: 1.1rem 1.35rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  padding: 1.15rem 1.35rem;
+  background: var(--creme);
+  border-left: 4px solid var(--petrol);
 }
 
 .goals-box__title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-navy);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--petrol);
   margin: 0 0 0.55rem;
 }
 
 .goals-list {
   margin: 0;
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
 }
 
 .goals-list li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .prereq-note {
-  margin-top: 0.85rem;
+  margin: 0.85rem 0 0;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line-gray);
   font-size: 0.92rem;
-  color: var(--ink-secondary);
+  color: var(--ink-body);
 }
 
+/* Dezente cremefarbene Übergangsleiste für Unterseiten-Sprungnavigation */
 .section-toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
   margin-top: 1.25rem;
+  padding: 0.75rem 1.15rem;
+  background: var(--creme);
+  border-top: 1px solid var(--line-gray);
+  border-bottom: 1px solid var(--line-gray);
 }
 
 .section-toc a {
   text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  background: var(--bg-subtle);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-body);
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
 }
 
 .section-toc a:hover {
-  background: var(--accent-navy);
-  color: #ffffff;
+  color: var(--terrakotta);
+  border-bottom-color: var(--terrakotta);
+  text-decoration: none;
 }
 
 /* ==========================================================================
-   Baustein-Karten (6 klare Abschnitte pro Lernseite)
+   Baustein-Abschnitte (ruhige weiße Fläche, klare Nummer in Terrakotta)
    ========================================================================== */
 
 .lesson-section {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.65rem 1.75rem;
-  margin-bottom: 1.75rem;
-  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  border-top: 1px solid var(--line-gray);
+  padding: 1.85rem 0 1.5rem;
+  margin-bottom: 0.75rem;
   scroll-margin-top: 4.5rem;
+}
+
+.lesson-section:first-of-type {
+  border-top: none;
+  padding-top: 0.35rem;
 }
 
 .section-head {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--bg-subtle);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--petrol);
 }
 
+/* Exakt wie im Styleguide: 01 in Arial Fett Terrakotta + Georgia Kursiv Titel */
 .section-num {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--accent-navy);
-  background: var(--bg-tint);
-  padding: 0.18rem 0.5rem;
-  border-radius: var(--radius-sm);
+  color: var(--terrakotta);
+  letter-spacing: 0.02em;
   flex-shrink: 0;
 }
 
 .section-head h2 {
   margin: 0;
+  color: var(--ink-heading);
 }
 
-/* Grammatik-Highlight & Signal-Farben */
+/* Grammatik-Markierungen in der Bomhard-Farbwelt */
 .hl-pc {
-  background: #e5eefb;
-  color: #163767;
+  background: #e1f2f5;
+  color: #135f6b;
   padding: 0.08rem 0.35rem;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
-.hl-imp {
-  background: #e5f3ec;
-  color: #1d573e;
-  padding: 0.08rem 0.35rem;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
-.hl-pqp {
-  background: #f9eadb;
-  color: #7c4212;
-  padding: 0.08rem 0.35rem;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
-.hl-end {
-  color: var(--accent-terracotta);
   font-weight: 700;
 }
 
-/* Vergleichstabellen */
+.hl-imp {
+  background: var(--creme);
+  color: #9e4b1e;
+  padding: 0.08rem 0.35rem;
+  font-weight: 700;
+}
+
+.hl-pqp {
+  background: #fae8de;
+  color: #8f3c13;
+  padding: 0.08rem 0.35rem;
+  font-weight: 700;
+}
+
+.hl-end {
+  color: var(--terrakotta);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Tabellen (exakt nach Abschnitt 06: Petrol-Kopf, Creme-Zebra, nur hor. Linien)
+   ========================================================================== */
+
 .table-wrap {
   overflow-x: auto;
-  margin: 1rem 0;
+  margin: 1.15rem 0;
 }
 
 table.grammar-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.grammar-table th,
-.grammar-table td {
-  text-align: left;
-  padding: 0.65rem 0.85rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
+  font-size: 0.94rem;
 }
 
 .grammar-table th {
-  background: var(--bg-subtle);
+  background: var(--petrol);
+  color: var(--white);
+  font-family: var(--font-sans);
   font-weight: 700;
-  color: var(--ink-primary);
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border: none;
 }
 
-.grammar-table tr:last-child td {
-  border-bottom: none;
+.grammar-table th .hl-imp,
+.grammar-table th .hl-pc,
+.grammar-table th .hl-pqp {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
 }
 
-/* Hinweis-Boxen: Achtung-Falle, Sprachvergleich, Schulaufgaben-Tipp */
+.grammar-table td {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line-gray);
+  border-left: none;
+  border-right: none;
+  vertical-align: top;
+  color: var(--ink-body);
+}
+
+.grammar-table tbody tr:nth-child(odd) {
+  background: var(--white);
+}
+
+.grammar-table tbody tr:nth-child(even) {
+  background: var(--creme);
+}
+
+/* ==========================================================================
+   Infoboxen & Callouts (Creme #FEF4EA + 4px Akzentbalken links)
+   ========================================================================== */
+
 .callout {
-  padding: 1rem 1.2rem;
-  border-radius: var(--radius-md);
-  margin: 1.15rem 0;
+  padding: 1.05rem 1.25rem;
+  margin: 1.25rem 0;
   font-size: 0.95rem;
+  background: var(--creme);
+  color: var(--ink-body);
+  border-left: 4px solid var(--petrol);
 }
 
 .callout__title {
-  font-weight: 700;
-  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  font-weight: 400;
+  margin: 0 0 0.4rem;
   display: block;
 }
 
@@ -401,34 +543,45 @@ table.grammar-table {
 }
 
 .callout--trap {
-  background: var(--accent-terracotta-soft);
-  color: #5b2217;
+  border-left-color: var(--terrakotta);
 }
 
 .callout--trap .callout__title {
-  color: var(--accent-terracotta);
+  color: var(--terrakotta);
 }
 
 .callout--compare {
-  background: var(--bg-tint);
-  color: #1f3352;
+  border-left-color: var(--petrol);
 }
 
 .callout--compare .callout__title {
-  color: var(--accent-navy);
+  color: var(--petrol);
 }
 
+/* Schulaufgaben-Tipp als prägnante Terrakotta-Farbbox (wie Sidebar-Boxen im Styleguide) */
 .callout--exam {
-  background: var(--warn-soft);
-  color: #5a3a0b;
+  background: var(--terrakotta);
+  border-left: none;
+  color: var(--white);
+  padding: 1.25rem 1.4rem;
 }
 
 .callout--exam .callout__title {
-  color: var(--warn);
+  color: var(--white);
+  font-size: 1.15rem;
+}
+
+.callout--exam strong,
+.callout--exam b {
+  color: var(--white);
+}
+
+.callout--exam ul li::marker {
+  color: var(--creme);
 }
 
 /* ==========================================================================
-   Wortschatz & Redemittel (Interaktive Aufdeck-Karten)
+   Wortschatz & Redemittel (gerade, klare Aufdeck-Kacheln)
    ========================================================================== */
 
 .vocab-controls {
@@ -449,50 +602,50 @@ table.grammar-table {
 .vocab-card {
   position: relative;
   text-align: left;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background: var(--creme);
+  border: 1px solid var(--line-gray);
+  border-top: 3px solid var(--petrol);
   padding: 0.95rem 1rem;
   cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
 .vocab-card:hover {
-  transform: translateY(-1px);
-  border-color: var(--border-strong);
+  box-shadow: var(--shadow-tile);
+  border-top-color: var(--terrakotta);
 }
 
 .vocab-card.is-revealed {
-  background: var(--bg-surface);
-  border-color: var(--accent-navy);
+  background: var(--white);
+  border-color: var(--petrol);
+  border-top: 3px solid var(--petrol);
 }
 
 .vocab-card__de {
   font-size: 0.9rem;
-  color: var(--ink-secondary);
+  color: var(--ink-body);
 }
 
 .vocab-card__fr {
   font-family: var(--font-serif);
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--accent-navy);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--petrol);
   min-height: 1.5em;
 }
 
 .vocab-card:not(.is-revealed) .vocab-card__fr {
   color: var(--ink-muted);
   font-family: var(--font-sans);
-  font-size: 0.86rem;
-  font-weight: 500;
-  font-style: italic;
+  font-size: 0.84rem;
+  font-style: normal;
 }
 
 .vocab-card__hint {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
@@ -505,33 +658,33 @@ table.grammar-table {
 }
 
 .speak-btn {
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  border-radius: var(--radius-sm);
-  padding: 0.22rem 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  border: 1px solid var(--petrol);
+  background: var(--white);
+  color: var(--petrol);
+  padding: 0.22rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .speak-btn:hover {
-  background: var(--accent-navy);
-  border-color: var(--accent-navy);
-  color: #ffffff;
+  background: var(--petrol);
+  color: var(--white);
 }
 
 .chunks-list {
   margin-top: 1.25rem;
-  padding: 1rem 1.2rem;
-  background: var(--bg-subtle);
-  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  background: var(--creme);
+  border-left: 4px solid var(--kupfer);
 }
 
 .chunks-list ul {
-  margin: 0.4rem 0 0;
-  padding-left: 1.2rem;
+  margin: 0.45rem 0 0;
+  padding-left: 1.25rem;
 }
 
 .chunks-list li {
@@ -543,10 +696,9 @@ table.grammar-table {
    ========================================================================== */
 
 .audio-panel {
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
+  background: var(--creme);
+  border-top: 3px solid var(--tuerkis);
+  padding: 1.2rem 1.3rem;
   margin-bottom: 1.25rem;
 }
 
@@ -563,7 +715,7 @@ table.grammar-table {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .audio-native {
@@ -572,30 +724,29 @@ table.grammar-table {
 }
 
 .audio-status {
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
-  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0.45rem 0 0;
 }
 
 .transcript-details {
   margin-top: 0.9rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line-gray);
   padding-top: 0.75rem;
 }
 
 .transcript-details summary {
   cursor: pointer;
   font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--accent-navy);
+  font-weight: 700;
+  color: var(--petrol);
 }
 
 .transcript-text {
   margin-top: 0.65rem;
-  padding: 0.9rem 1rem;
-  background: var(--bg-surface);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  padding: 0.95rem 1.1rem;
+  background: var(--white);
+  border: 1px solid var(--line-gray);
   font-size: 0.94rem;
 }
 
@@ -612,9 +763,9 @@ table.grammar-table {
    ========================================================================== */
 
 .exercise-block {
-  padding-top: 1.15rem;
-  margin-top: 1.25rem;
-  border-top: 1px solid var(--border);
+  padding-top: 1.3rem;
+  margin-top: 1.35rem;
+  border-top: 1px solid var(--line-gray);
 }
 
 .exercise-block:first-of-type {
@@ -625,21 +776,20 @@ table.grammar-table {
 
 .stage-label {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-navy);
-  background: var(--bg-tint);
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 0.45rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  background: var(--petrol);
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.55rem;
 }
 
 /* Akzent-Leiste */
 .accent-bar {
   position: sticky;
-  top: 56px;
+  top: 62px;
   z-index: 25;
   display: flex;
   flex-wrap: wrap;
@@ -647,60 +797,58 @@ table.grammar-table {
   gap: 0.35rem;
   padding: 0.55rem 0.75rem;
   margin: 0.85rem 0 1rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  background: var(--creme);
+  border: 1px solid var(--line-gray);
+  border-left: 4px solid var(--terrakotta);
 }
 
 .accent-bar__label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  margin-right: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-heading);
+  margin-right: 0.35rem;
 }
 
 .accent-btn {
   min-width: 34px;
   height: 34px;
   padding: 0 0.45rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-weight: 600;
-  font-size: 0.98rem;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-heading);
+  font-weight: 700;
+  font-size: 0.96rem;
   cursor: pointer;
-  transition: background-color 0.12s ease, transform 0.1s ease;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
 .accent-btn:hover {
-  background: var(--accent-navy);
-  border-color: var(--accent-navy);
-  color: #ffffff;
-}
-
-.accent-btn:active {
-  transform: scale(0.95);
+  background: var(--petrol);
+  border-color: var(--petrol);
+  color: var(--white);
 }
 
 .accent-btn--shift.is-active {
-  background: var(--accent-terracotta);
-  border-color: var(--accent-terracotta);
-  color: #ffffff;
+  background: var(--terrakotta);
+  border-color: var(--terrakotta);
+  color: var(--white);
 }
 
 /* Multiple Choice */
 .mc-item {
-  padding: 0.95rem 1.05rem;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  background: var(--white);
+  border: 1px solid var(--line-gray);
+  border-left: 3px solid var(--petrol);
   margin-bottom: 0.85rem;
 }
 
 .mc-item__q {
   margin: 0 0 0.65rem;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--ink-heading);
 }
 
 .mc-options {
@@ -710,26 +858,25 @@ table.grammar-table {
 }
 
 .mc-opt {
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-body);
   cursor: pointer;
   font-size: 0.94rem;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .mc-opt:hover {
-  border-color: var(--accent-navy);
-  background: var(--bg-tint);
+  border-color: var(--petrol);
+  background: var(--creme);
 }
 
 .mc-opt.is-correct {
   background: var(--ok-soft);
   border-color: var(--ok);
   color: var(--ok);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .mc-opt.is-wrong {
@@ -746,20 +893,20 @@ table.grammar-table {
 
 .item-feedback.is-ok {
   color: var(--ok);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .item-feedback.is-warn {
   color: var(--warn);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .item-feedback.is-err {
   color: var(--err);
-  font-weight: 500;
+  font-weight: 700;
 }
 
-/* Zuordnung (Antippen links + rechts) */
+/* Zuordnung */
 .match-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -775,23 +922,25 @@ table.grammar-table {
 
 .match-btn {
   text-align: left;
-  padding: 0.65rem 0.85rem;
-  background: var(--bg-page);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-body);
   cursor: pointer;
   font-size: 0.93rem;
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .match-btn:hover:not(:disabled) {
-  border-color: var(--accent-navy);
+  border-color: var(--petrol);
+  background: var(--creme);
 }
 
 .match-btn.is-selected {
-  background: var(--bg-tint);
-  border-color: var(--accent-navy);
-  font-weight: 600;
+  background: #e1f2f5;
+  border-color: var(--petrol);
+  color: var(--ink-heading);
+  font-weight: 700;
 }
 
 .match-btn.is-solved {
@@ -814,41 +963,40 @@ table.grammar-table {
 }
 
 .gap-list li {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
   line-height: 2;
 }
 
 .gap-input {
   display: inline-block;
-  min-width: 145px;
+  min-width: 150px;
   max-width: 100%;
-  padding: 0.24rem 0.55rem;
+  padding: 0.25rem 0.55rem;
   margin: 0 0.2rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-page);
-  color: var(--ink-primary);
-  font-size: 0.96rem;
+  border: 1px solid var(--line-strong);
+  border-bottom: 2px solid var(--petrol);
+  background: var(--white);
+  color: var(--ink-heading);
+  font-size: 0.95rem;
   line-height: 1.4;
-  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .gap-input:focus {
-  outline: 2px solid rgba(31, 60, 104, 0.22);
-  border-color: var(--accent-navy);
-  background: var(--bg-surface);
+  outline: none;
+  border-color: var(--petrol);
+  background: var(--creme);
 }
 
 .gap-input.is-correct {
   background: var(--ok-soft);
   border-color: var(--ok);
   color: var(--ok);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .gap-input.is-accent-warn {
   background: var(--warn-soft);
-  border-color: var(--warn);
+  border-color: var(--terrakotta);
   color: var(--warn);
 }
 
@@ -865,32 +1013,32 @@ table.grammar-table {
   margin-top: 0.15rem;
 }
 
-/* Freitext / Transfer */
+/* Transfer-Textfeld */
 .transfer-area {
   width: 100%;
   min-height: 115px;
   padding: 0.8rem 0.95rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg-page);
-  color: var(--ink-primary);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--petrol);
+  background: var(--white);
+  color: var(--ink-heading);
   resize: vertical;
   margin: 0.65rem 0;
 }
 
 .transfer-area:focus {
-  outline: 2px solid rgba(31, 60, 104, 0.2);
-  border-color: var(--accent-navy);
-  background: var(--bg-surface);
+  outline: none;
+  border-color: var(--petrol);
+  background: var(--creme);
 }
 
-/* Buttons */
+/* Buttons (gerade Ecken, klare Bomhard-Farben) */
 .btn-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.85rem;
+  margin-top: 0.9rem;
 }
 
 .btn {
@@ -898,53 +1046,57 @@ table.grammar-table {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.55rem 1.05rem;
-  border-radius: var(--radius-sm);
+  padding: 0.58rem 1.1rem;
   border: 1px solid transparent;
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   cursor: pointer;
   text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
+.btn:hover {
+  text-decoration: none;
+}
+
 .btn--primary {
-  background: var(--accent-navy);
-  color: #ffffff;
+  background: var(--petrol);
+  color: var(--white);
 }
 
 .btn--primary:hover {
-  background: var(--accent-navy-hover);
-  color: #ffffff;
+  background: var(--petrol-dark);
+  color: var(--white);
 }
 
 .btn--secondary {
-  background: var(--bg-surface);
-  border-color: var(--border-strong);
-  color: var(--ink-primary);
+  background: var(--white);
+  border-color: var(--petrol);
+  color: var(--petrol);
 }
 
 .btn--secondary:hover {
-  background: var(--bg-subtle);
-  color: var(--ink-primary);
+  background: var(--petrol);
+  color: var(--white);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--ink-secondary);
-  padding-left: 0.6rem;
-  padding-right: 0.6rem;
+  color: var(--ink-muted);
+  border-color: var(--line-gray);
 }
 
 .btn--ghost:hover {
-  color: var(--accent-navy);
-  background: var(--bg-subtle);
+  color: var(--terrakotta);
+  border-color: var(--terrakotta);
+  background: var(--creme);
 }
 
 .score-summary {
   font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  font-weight: 700;
+  color: var(--ink-heading);
   margin-left: 0.25rem;
 }
 
@@ -955,19 +1107,23 @@ table.grammar-table {
 .ampel-group {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
+  gap: 0.75rem;
   margin-top: 0.85rem;
 }
 
 .ampel-btn {
-  padding: 0.75rem 0.85rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-page);
-  color: var(--ink-primary);
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line-gray);
+  border-top: 3px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-heading);
   cursor: pointer;
   text-align: left;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ampel-btn:hover {
+  background: var(--creme);
 }
 
 .ampel-btn strong {
@@ -976,40 +1132,37 @@ table.grammar-table {
 }
 
 .ampel-btn span {
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
+  font-size: 0.83rem;
+  color: var(--ink-body);
 }
 
 .ampel-btn[data-status="green"].is-selected {
   background: var(--ok-soft);
   border-color: var(--ok);
+  border-top-color: var(--ok);
 }
 
 .ampel-btn[data-status="yellow"].is-selected {
-  background: var(--warn-soft);
-  border-color: var(--warn);
+  background: var(--creme);
+  border-color: var(--terrakotta);
+  border-top-color: var(--terrakotta);
 }
 
 .ampel-btn[data-status="red"].is-selected {
   background: var(--err-soft);
   border-color: var(--err);
+  border-top-color: var(--err);
 }
 
 .ampel-saved {
   margin-top: 0.65rem;
   font-size: 0.88rem;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   Startseite (index.html) – Bibliothek & Filter
+   Startseite (index.html) – Filter & Modulkacheln (gerade Ecken!)
    ========================================================================== */
-
-.hero-home {
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.75rem;
-}
 
 .filter-bar {
   display: flex;
@@ -1017,7 +1170,11 @@ table.grammar-table {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  padding: 0.85rem 1rem;
+  background: var(--creme);
+  border-top: 1px solid var(--line-gray);
+  border-bottom: 1px solid var(--line-gray);
 }
 
 .filter-tabs {
@@ -1027,84 +1184,89 @@ table.grammar-table {
 }
 
 .filter-tab {
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
-  font-size: 0.9rem;
-  font-weight: 600;
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.14s ease;
 }
 
 .filter-tab:hover {
-  border-color: var(--accent-navy);
-  color: var(--accent-navy);
+  border-color: var(--petrol);
+  color: var(--petrol);
 }
 
 .filter-tab.is-active {
-  background: var(--accent-navy);
-  border-color: var(--accent-navy);
-  color: #ffffff;
+  background: var(--petrol);
+  border-color: var(--petrol);
+  color: var(--white);
 }
 
 .search-input {
   min-width: 285px;
   padding: 0.48rem 0.85rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-heading);
   font-size: 0.92rem;
 }
 
 .search-input:focus {
-  outline: 2px solid rgba(31, 60, 104, 0.2);
-  border-color: var(--accent-navy);
+  outline: none;
+  border-color: var(--petrol);
 }
 
 .group-block {
-  margin-bottom: 2.35rem;
+  margin-bottom: 2.65rem;
 }
 
 .group-block__header {
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--petrol);
+}
+
+.group-block__header h2 {
+  margin-bottom: 0.25rem;
+  color: var(--ink-heading);
 }
 
 .group-block__header p {
-  margin: 0.25rem 0 0;
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
+  margin: 0;
+  color: var(--ink-body);
+  font-size: 0.94rem;
 }
 
 .module-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .module-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
-  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  border: 1px solid var(--line-gray);
+  border-top: 4px solid var(--petrol);
+  padding: 1.2rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: box-shadow 0.15s ease, border-top-color 0.15s ease;
 }
 
 .module-card--ready:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-navy);
+  box-shadow: var(--shadow-tile);
+  border-top-color: var(--terrakotta);
 }
 
 .module-card--planned {
-  background: #fbfaf7;
-  opacity: 0.82;
+  background: var(--creme);
+  opacity: 0.85;
 }
 
 .module-card__top {
@@ -1115,39 +1277,38 @@ table.grammar-table {
 }
 
 .module-code {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--accent-navy);
-  background: var(--bg-tint);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  background: var(--petrol);
+  padding: 0.18rem 0.55rem;
 }
 
 .module-code--basis {
-  background: var(--warn-soft);
-  color: var(--warn);
+  background: var(--terrakotta);
 }
 
 .module-code--sa {
-  background: var(--ok-soft);
-  color: var(--ok);
+  background: var(--tuerkis);
 }
 
 .status-tag {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.14rem 0.5rem;
-  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
 }
 
 .status-tag--ready {
-  background: var(--ok-soft);
-  color: var(--ok);
+  background: var(--creme);
+  color: var(--petrol);
 }
 
 .status-tag--planned {
-  background: var(--bg-subtle);
+  background: var(--line-gray);
   color: var(--ink-muted);
 }
 
@@ -1157,8 +1318,8 @@ table.grammar-table {
 }
 
 .status-tag--yellow {
-  background: var(--warn-soft);
-  color: var(--warn);
+  background: var(--creme);
+  color: var(--terrakotta);
 }
 
 .status-tag--red {
@@ -1168,43 +1329,55 @@ table.grammar-table {
 
 .module-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
-  margin: 0.15rem 0 0;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.22rem;
+  color: var(--ink-heading);
+  margin: 0.2rem 0 0;
 }
 
 .module-card p {
   margin: 0;
   font-size: 0.91rem;
-  color: var(--ink-secondary);
+  color: var(--ink-body);
   flex-grow: 1;
 }
 
 .module-card__footer {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
   padding-top: 0.65rem;
-  border-top: 1px solid var(--bg-subtle);
+  border-top: 1px solid var(--line-gray);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 0.86rem;
+  color: var(--ink-muted);
 }
 
 .module-card__link {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--kupfer);
   text-decoration: none;
-  color: var(--accent-navy);
 }
 
 .module-card__link:hover {
-  color: var(--accent-terracotta);
+  color: var(--petrol);
+  text-decoration: none;
 }
 
+/* Fußzeile im Logo-Grau (#4D4D4D) über feiner Trennlinie */
 .site-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.5rem 1.25rem;
+  background: var(--creme);
+  border-top: 2px solid var(--petrol);
+  padding: 1.4rem 1.25rem;
   text-align: center;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
+}
+
+.site-footer a {
+  color: var(--kupfer);
+  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -1212,8 +1385,12 @@ table.grammar-table {
    ========================================================================== */
 
 @media (max-width: 720px) {
-  .lesson-section {
-    padding: 1.25rem 1.15rem;
+  .hero-home {
+    padding: 1.45rem 1.25rem 1.6rem;
+  }
+
+  .site-brand__sub {
+    display: none;
   }
 
   .match-grid {
@@ -1225,11 +1402,12 @@ table.grammar-table {
   }
 
   .accent-bar {
-    top: 52px;
+    top: 56px;
   }
 
   .search-input {
     width: 100%;
+    min-width: 0;
   }
 }
 
@@ -1245,12 +1423,10 @@ table.grammar-table {
   }
 
   body {
-    background: #ffffff;
+    background: var(--white);
   }
 
   .lesson-section {
-    box-shadow: none;
     break-inside: avoid;
-    border: 1px solid #cccccc;
   }
 }
